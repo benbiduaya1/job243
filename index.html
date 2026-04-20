@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Job243 — Construire l'avenir des jeunes Congolais</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --marine: #1B2B4B;
+      --marine-mid: #243660;
+      --marine-light: #EEF2F8;
+      --sable: #F5F0E8;
+      --sable-mid: #EAE0CC;
+      --corail: #E07B54;
+      --corail-light: #FBF0EB;
+      --or: #E6B964;
+      --or-light: #FBF3DF;
+      --texte: #0F1B2E;
+      --muted: #6B7A94;
+      --blanc: #FFFFFF;
+      --gris: #F8F7F4;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Outfit', sans-serif; background: var(--blanc); color: var(--texte); overflow-x: hidden; }
+
+    /* ---- NAV ---- */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 5vw;
+      background: rgba(255,255,255,0.96); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--sable-mid);
+      box-shadow: 0 1px 20px rgba(27,43,75,0.06);
+    }
+    .nav-logo { display: flex; align-items: center; gap: .5rem; font-weight: 800; font-size: 1.6rem; color: var(--marine); text-decoration: none; letter-spacing: -0.5px; }
+    .nav-logo-accent { color: var(--corail); }
+    .nav-links { display: flex; align-items: center; gap: 1.8rem; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--texte); font-size: .88rem; font-weight: 500; opacity: .65; transition: opacity .2s, color .2s; }
+    .nav-links a:hover { opacity: 1; color: var(--marine); }
+    .nav-cta { background: var(--marine) !important; color: var(--blanc) !important; opacity: 1 !important; padding: .6rem 1.4rem !important; border-radius: 8px; font-weight: 700 !important; transition: background .2s, transform .15s !important; }
+    .nav-cta:hover { background: var(--marine-mid) !important; transform: translateY(-1px); }
+
+    /* ---- HERO ---- */
+    .hero {
+      min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center; padding: 7rem 5vw 4rem; gap: 4rem;
+      background: var(--marine); position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, var(--marine) 33%, var(--or) 33%, var(--or) 66%, var(--corail) 66%);
+    }
+    .hero::after {
+      content: ''; position: absolute; bottom: -150px; right: -150px;
+      width: 600px; height: 600px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(230,185,100,0.08) 0%, transparent 70%);
+    }
+    .hero-deco {
+      position: absolute; top: -80px; left: -80px;
+      width: 400px; height: 400px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(224,123,84,0.08) 0%, transparent 70%);
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: rgba(230,185,100,.15); color: var(--or);
+      font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+      padding: .4rem 1rem; border-radius: 100px; margin-bottom: 1.4rem;
+      border: 1px solid rgba(230,185,100,.25);
+      opacity: 0; animation: fadeUp .6s .2s ease forwards;
+    }
+    .hero h1 {
+      font-family: 'Lora', serif; font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+      font-weight: 700; line-height: 1.15; color: var(--blanc); letter-spacing: -0.5px;
+      margin-bottom: 1.4rem; opacity: 0; animation: fadeUp .7s .35s ease forwards;
+    }
+    .hero h1 em { font-style: italic; color: var(--or); }
+    .hero-sub {
+      font-size: 1.05rem; font-weight: 400; color: rgba(255,255,255,.55);
+      line-height: 1.75; max-width: 500px; margin-bottom: 2.4rem;
+      opacity: 0; animation: fadeUp .7s .5s ease forwards;
+    }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 3rem; opacity: 0; animation: fadeUp .7s .65s ease forwards; }
+
+    .btn-primary { background: var(--or); color: var(--marine); border: none; cursor: pointer; font-family: 'Outfit', sans-serif; font-size: .95rem; font-weight: 700; padding: .9rem 2rem; border-radius: 8px; transition: transform .2s, box-shadow .2s; text-decoration: none; display: inline-block; }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(230,185,100,.35); }
+    .btn-secondary { background: rgba(255,255,255,.1); color: var(--blanc); border: 1.5px solid rgba(255,255,255,.25); cursor: pointer; font-family: 'Outfit', sans-serif; font-size: .95rem; font-weight: 600; padding: .9rem 2rem; border-radius: 8px; transition: background .2s, transform .2s; text-decoration: none; display: inline-block; }
+    .btn-secondary:hover { background: rgba(255,255,255,.15); transform: translateY(-2px); }
+
+    .hero-stats { display: flex; gap: 2.5rem; flex-wrap: wrap; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,.1); opacity: 0; animation: fadeUp .7s .8s ease forwards; }
+    .hero-stat-num { font-family: 'Lora', serif; font-size: 2rem; font-weight: 700; color: var(--or); }
+    .hero-stat-label { font-size: .72rem; color: rgba(255,255,255,.4); text-transform: uppercase; letter-spacing: .05em; margin-top: .3rem; }
+
+    /* Hero visual */
+    .hero-visual { opacity: 0; animation: fadeLeft .8s .4s ease forwards; position: relative; }
+    .hero-card { background: var(--blanc); border-radius: 16px; box-shadow: 0 32px 80px rgba(0,0,0,.3), 0 0 0 1px rgba(255,255,255,.1); overflow: hidden; }
+    .hero-card-header { background: var(--marine-mid); padding: 1.2rem 1.5rem; display: flex; align-items: center; gap: 1rem; border-bottom: 1px solid rgba(255,255,255,.08); }
+    .hch-icon { font-size: 1.8rem; }
+    .hch-title { font-family: 'Lora', serif; font-weight: 700; color: var(--blanc); font-size: 1.05rem; }
+    .hch-sub { font-size: .72rem; color: rgba(255,255,255,.5); margin-top: 2px; }
+    .hero-card-body { padding: 1.2rem; background: var(--blanc); }
+    .job-item { display: flex; align-items: center; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid var(--gris); }
+    .job-item:last-child { border-bottom: none; }
+    .job-icon { width: 40px; height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+    .job-title { font-weight: 600; font-size: .88rem; color: var(--texte); }
+    .job-meta { font-size: .72rem; color: var(--muted); margin-top: 2px; }
+    .job-badge { margin-left: auto; font-size: .65rem; font-weight: 700; padding: .2rem .6rem; border-radius: 100px; white-space: nowrap; }
+    .badge-new { background: #E6F5EF; color: #0D7A5C; }
+    .badge-form { background: var(--or-light); color: #8A6200; }
+    .badge-hot { background: var(--corail-light); color: var(--corail); }
+    .float-badge { position: absolute; top: -14px; right: -14px; background: var(--or); color: var(--marine); border-radius: 10px; padding: .75rem 1rem; box-shadow: 0 8px 24px rgba(0,0,0,.2); font-size: .78rem; font-weight: 700; animation: float 4s ease-in-out infinite; }
+
+    /* ---- BANDEAU ---- */
+    .bandeau { background: var(--sable); padding: 1.4rem 5vw; display: flex; align-items: center; justify-content: center; gap: 3rem; flex-wrap: wrap; border-bottom: 1px solid var(--sable-mid); }
+    .bandeau-label { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+    .bandeau-item { font-weight: 700; color: var(--marine); font-size: .9rem; white-space: nowrap; }
+
+    /* ---- SECTIONS ---- */
+    .section-label { font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; display: block; margin-bottom: .8rem; }
+    .section-title { font-family: 'Lora', serif; font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.3px; margin-bottom: 3.5rem; }
+    .section-title em { font-style: italic; color: var(--corail); }
+
+    /* ---- SERVICES ---- */
+    .services { padding: 6rem 5vw; background: var(--blanc); }
+    .services .section-label { color: var(--corail); }
+    .services .section-title { color: var(--marine); }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .service-card { border-radius: 14px; overflow: hidden; border: 1px solid var(--sable-mid); transition: transform .25s, box-shadow .25s; background: var(--blanc); }
+    .service-card:hover { transform: translateY(-5px); box-shadow: 0 16px 48px rgba(27,43,75,.1); }
+    .service-card-top { height: 4px; }
+    .service-card-body { padding: 1.8rem; }
+    .service-icon { font-size: 2.2rem; margin-bottom: 1.2rem; display: block; }
+    .service-title { font-family: 'Lora', serif; font-size: 1.15rem; font-weight: 700; color: var(--marine); margin-bottom: .6rem; line-height: 1.3; }
+    .service-desc { font-size: .88rem; color: var(--muted); line-height: 1.65; }
+
+    /* ---- IMPACT ---- */
+    .impact { padding: 6rem 5vw; background: var(--marine); position: relative; overflow: hidden; }
+    .impact::before { content: ''; position: absolute; top: -100px; right: -100px; width: 500px; height: 500px; border-radius: 50%; background: radial-gradient(circle, rgba(230,185,100,0.07) 0%, transparent 70%); }
+    .impact .section-label { color: var(--or); }
+    .impact .section-title { color: var(--blanc); margin-bottom: 3rem; }
+    .impact-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+    .impact-card { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: 14px; padding: 2rem; transition: background .2s; position: relative; overflow: hidden; }
+    .impact-card:hover { background: rgba(255,255,255,.1); }
+    .impact-card::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--or); border-radius: 14px 14px 0 0; }
+    .impact-num { font-family: 'Lora', serif; font-size: 2.8rem; font-weight: 700; color: var(--or); line-height: 1; margin-bottom: .4rem; }
+    .impact-label { color: rgba(255,255,255,.55); font-size: .88rem; line-height: 1.5; }
+
+    /* ---- HOW ---- */
+    .how { padding: 6rem 5vw; background: var(--sable); }
+    .how .section-label { color: var(--corail); }
+    .how .section-title { color: var(--marine); }
+    .how-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; position: relative; }
+    .how-grid::before { content: ''; position: absolute; top: 2.5rem; left: 12.5%; right: 12.5%; height: 2px; background: repeating-linear-gradient(90deg, var(--marine-mid) 0, var(--marine-mid) 8px, transparent 8px, transparent 16px); opacity: .2; }
+    .how-step { text-align: center; padding: 1.5rem; }
+    .how-step-num { width: 56px; height: 56px; border-radius: 50%; background: var(--marine); display: flex; align-items: center; justify-content: center; margin: 0 auto 1.2rem; font-family: 'Lora', serif; font-weight: 700; font-size: 1.3rem; color: var(--or); position: relative; z-index: 1; box-shadow: 0 4px 16px rgba(27,43,75,.2); }
+    .how-step-title { font-family: 'Lora', serif; font-size: 1.05rem; font-weight: 700; color: var(--marine); margin-bottom: .5rem; }
+    .how-step-desc { font-size: .85rem; color: var(--muted); line-height: 1.6; }
+
+    /* ---- PROGRAMMES ---- */
+    .programmes { padding: 6rem 5vw; background: var(--blanc); }
+    .programmes .section-label { color: var(--corail); }
+    .programmes .section-title { color: var(--marine); }
+    .programmes-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+    .programme-card { border-radius: 14px; padding: 2rem; border: 1px solid var(--sable-mid); display: flex; gap: 1.5rem; align-items: flex-start; transition: border-color .2s, transform .25s, box-shadow .25s; background: var(--blanc); }
+    .programme-card:hover { border-color: var(--marine); transform: translateY(-3px); box-shadow: 0 12px 36px rgba(27,43,75,.08); }
+    .programme-card.featured { background: var(--marine); border-color: var(--marine); grid-column: 1 / -1; }
+    .prog-icon { width: 52px; height: 52px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; flex-shrink: 0; background: var(--marine-light); }
+    .programme-card.featured .prog-icon { background: rgba(255,255,255,.12); }
+    .prog-title { font-family: 'Lora', serif; font-size: 1.15rem; font-weight: 700; color: var(--marine); margin-bottom: .5rem; }
+    .programme-card.featured .prog-title { color: var(--or); }
+    .prog-desc { font-size: .88rem; color: var(--muted); line-height: 1.65; margin-bottom: 1rem; }
+    .programme-card.featured .prog-desc { color: rgba(255,255,255,.55); }
+    .prog-tags { display: flex; flex-wrap: wrap; gap: .4rem; }
+    .prog-tag { font-size: .7rem; font-weight: 700; background: var(--marine-light); color: var(--marine); padding: .2rem .6rem; border-radius: 100px; }
+    .programme-card.featured .prog-tag { background: rgba(255,255,255,.12); color: var(--or); }
+
+    /* ---- TEMOIGNAGES ---- */
+    .temoignages { padding: 6rem 5vw; background: var(--sable); }
+    .temoignages .section-label { color: var(--corail); }
+    .temoignages .section-title { color: var(--marine); }
+    .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .testi-card { background: var(--blanc); border-radius: 14px; padding: 2rem; border: 1px solid var(--sable-mid); transition: transform .25s; }
+    .testi-card:hover { transform: translateY(-3px); box-shadow: 0 12px 36px rgba(27,43,75,.07); }
+    .testi-quote-mark { font-size: 3rem; color: var(--sable-mid); line-height: .8; margin-bottom: .8rem; font-family: 'Lora', serif; }
+    .testi-quote { font-size: .92rem; color: var(--texte); line-height: 1.7; margin-bottom: 1.4rem; font-style: italic; }
+    .testi-author { display: flex; align-items: center; gap: .75rem; }
+    .testi-avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--marine); display: flex; align-items: center; justify-content: center; font-family: 'Lora', serif; font-weight: 700; color: var(--or); font-size: .9rem; }
+    .testi-name { font-weight: 700; font-size: .88rem; color: var(--marine); }
+    .testi-role { font-size: .75rem; color: var(--muted); }
+
+    /* ---- PARTENAIRES ---- */
+    .partenaires { padding: 5rem 5vw; background: var(--blanc); text-align: center; }
+    .partenaires .section-label { color: var(--corail); }
+    .partenaires .section-title { color: var(--marine); margin-bottom: 1rem; }
+    .partenaires-sub { color: var(--muted); margin-bottom: 2.5rem; }
+    .partenaires-logos { display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem; }
+    .partenaire-pill { background: var(--sable); border: 1px solid var(--sable-mid); border-radius: 8px; padding: .75rem 1.5rem; font-weight: 600; font-size: .88rem; color: var(--muted); transition: border-color .2s, color .2s, background .2s; }
+    .partenaire-pill:hover { border-color: var(--marine); color: var(--marine); background: var(--marine-light); }
+
+    /* ---- CTA ---- */
+    .cta-section { margin: 0 5vw 6rem; background: var(--marine); border-radius: 20px; padding: 5rem 4rem; text-align: center; position: relative; overflow: hidden; }
+    .cta-section::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--marine) 33%, var(--or) 33%, var(--or) 66%, var(--corail) 66%); }
+    .cta-section::after { content: ''; position: absolute; bottom: -100px; right: -100px; width: 400px; height: 400px; border-radius: 50%; background: radial-gradient(circle, rgba(230,185,100,0.08) 0%, transparent 70%); }
+    .cta-section .section-label { color: var(--or); text-align: center; }
+    .cta-section h2 { font-family: 'Lora', serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; color: var(--blanc); line-height: 1.2; margin-bottom: 1rem; }
+    .cta-section h2 em { font-style: italic; color: var(--or); }
+    .cta-section p { color: rgba(255,255,255,.5); margin-bottom: 2.5rem; }
+    .cta-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-or { background: var(--or); color: var(--marine); font-family: 'Outfit', sans-serif; font-size: .95rem; font-weight: 700; padding: .9rem 2.2rem; border-radius: 8px; border: none; cursor: pointer; transition: transform .2s, box-shadow .2s; text-decoration: none; display: inline-block; }
+    .btn-or:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(230,185,100,.35); }
+    .btn-corail { background: var(--corail); color: var(--blanc); font-family: 'Outfit', sans-serif; font-size: .95rem; font-weight: 700; padding: .9rem 2.2rem; border-radius: 8px; border: none; cursor: pointer; transition: transform .2s; text-decoration: none; display: inline-block; }
+    .btn-corail:hover { transform: translateY(-2px); }
+    .btn-outline { background: transparent; color: var(--blanc); font-family: 'Outfit', sans-serif; font-size: .95rem; font-weight: 600; padding: .9rem 2.2rem; border-radius: 8px; border: 2px solid rgba(255,255,255,.25); cursor: pointer; transition: border-color .2s; text-decoration: none; display: inline-block; }
+    .btn-outline:hover { border-color: rgba(255,255,255,.6); }
+
+    /* ---- FOOTER ---- */
+    footer { background: #0F1B2E; padding: 4rem 5vw 2.5rem; }
+    .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+    .footer-logo { font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 1.5rem; color: var(--blanc); margin-bottom: .8rem; display: block; }
+    .footer-logo span { color: var(--corail); }
+    .footer-brand p { font-size: .85rem; color: rgba(255,255,255,.3); line-height: 1.6; }
+    .footer-col h4 { font-size: .72rem; text-transform: uppercase; letter-spacing: .1em; color: var(--or); font-weight: 700; margin-bottom: 1rem; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: .5rem; }
+    .footer-col ul a { text-decoration: none; color: rgba(255,255,255,.3); font-size: .82rem; transition: color .2s; }
+    .footer-col ul a:hover { color: var(--or); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,.07); padding-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; font-size: .75rem; color: rgba(255,255,255,.2); }
+
+    /* ---- ANIMATIONS ---- */
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeLeft { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      .services-grid { grid-template-columns: 1fr; }
+      .impact-grid { grid-template-columns: 1fr 1fr; }
+      .how-grid { grid-template-columns: 1fr 1fr; }
+      .programmes-grid { grid-template-columns: 1fr; }
+      .testi-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">🇨🇩 Job<span class="nav-logo-accent">243</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Nos programmes</a></li>
+    <li><a href="#impact">Impact</a></li>
+    <li><a href="#comment">Comment ça marche</a></li>
+    <li><a href="#entreprises">Entreprises</a></li>
+    <li><a href="#contact" class="nav-cta">Rejoindre →</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-deco"></div>
+  <div class="hero-content">
+    <span class="hero-badge">🏛️ Partenaire du Ministère de la Jeunesse — RDC</span>
+    <h1>Construire l'avenir des <em>jeunes Congolais</em></h1>
+    <p class="hero-sub">Job243 accompagne les jeunes de 18 à 35 ans vers l'emploi, la formation professionnelle et l'entrepreneuriat. Ensemble avec le gouvernement, les entreprises et les communautés.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Je veux trouver un emploi</a>
+      <a href="#services" class="btn-secondary">Nos programmes →</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="hero-stat-num">62%</div><div class="hero-stat-label">Population &lt; 25 ans</div></div>
+      <div><div class="hero-stat-num">105M</div><div class="hero-stat-label">Habitants en RDC</div></div>
+      <div><div class="hero-stat-num">Grat.</div><div class="hero-stat-label">100% gratuit</div></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="float-badge">🎯 Emploi trouvé en 30 jours en moyenne</div>
+    <div class="hero-card">
+      <div class="hero-card-header">
+        <span class="hch-icon">💼</span>
+        <div><div class="hch-title">Offres du jour — Kinshasa</div><div class="hch-sub">12 nouvelles offres ce matin</div></div>
+      </div>
+      <div class="hero-card-body">
+        <div class="job-item">
+          <div class="job-icon" style="background:var(--marine-light)">💻</div>
+          <div><div class="job-title">Développeur Web Junior</div><div class="job-meta">Tech Kinshasa · Gombe · CDI</div></div>
+          <span class="job-badge badge-new">Nouveau</span>
+        </div>
+        <div class="job-item">
+          <div class="job-icon" style="background:var(--or-light)">🏥</div>
+          <div><div class="job-title">Assistant Administratif</div><div class="job-meta">Clinique Ngaliema · Kalamu</div></div>
+          <span class="job-badge badge-form">Formation</span>
+        </div>
+        <div class="job-item">
+          <div class="job-icon" style="background:var(--corail-light)">⚡</div>
+          <div><div class="job-title">Technicien Électricien</div><div class="job-meta">SNEL · Kinshasa · Urgent</div></div>
+          <span class="job-badge badge-hot">Urgent</span>
+        </div>
+        <div class="job-item">
+          <div class="job-icon" style="background:var(--marine-light)">📊</div>
+          <div><div class="job-title">Agent Commercial</div><div class="job-meta">Vodacom RDC · Lubumbashi</div></div>
+          <span class="job-badge badge-new">Nouveau</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BANDEAU -->
+<div class="bandeau">
+  <span class="bandeau-label">En partenariat officiel avec</span>
+  <span class="bandeau-item">🏛️ Ministère de la Jeunesse</span>
+  <span class="bandeau-item">🏛️ Ministère de l'Emploi</span>
+  <span class="bandeau-item">🏛️ ONEM</span>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <span class="section-label">Ce que nous faisons</span>
+  <h2 class="section-title">Six façons dont Job243<br/>change des <em>vies</em></h2>
+  <div class="services-grid">
+    <div class="service-card reveal"><div class="service-card-top" style="background:var(--marine)"></div><div class="service-card-body"><span class="service-icon">🎓</span><div class="service-title">Formation & Certification professionnelle</div><p class="service-desc">Formations certifiantes dans les métiers porteurs : numérique, bâtiment, santé, agro-alimentaire. En partenariat avec les grandes écoles de la RDC.</p></div></div>
+    <div class="service-card reveal" style="transition-delay:.1s"><div class="service-card-top" style="background:var(--or)"></div><div class="service-card-body"><span class="service-icon">💼</span><div class="service-title">Mise en relation emploi</div><p class="service-desc">Plateforme connectant directement jeunes et employeurs partenaires. CV, entretiens, placement — nous accompagnons jusqu'à la signature du contrat.</p></div></div>
+    <div class="service-card reveal" style="transition-delay:.2s"><div class="service-card-top" style="background:var(--corail)"></div><div class="service-card-body"><span class="service-icon">🚀</span><div class="service-title">Appui à l'entrepreneuriat</div><p class="service-desc">Formation en gestion, accès au financement via partenaires bancaires, mentorat par des entrepreneurs expérimentés de la RDC.</p></div></div>
+    <div class="service-card reveal" style="transition-delay:.3s"><div class="service-card-top" style="background:var(--marine-mid)"></div><div class="service-card-body"><span class="service-icon">🏫</span><div class="service-title">Orientation scolaire & professionnelle</div><p class="service-desc">Intervention dans les lycées et universités. Bilan de compétences, tests d'aptitude, conseils personnalisés pour choisir la bonne voie.</p></div></div>
+    <div class="service-card reveal" style="transition-delay:.4s"><div class="service-card-top" style="background:#7C3AED"></div><div class="service-card-body"><span class="service-icon">🤝</span><div class="service-title">Réinsertion & deuxième chance</div><p class="service-desc">Programme pour les jeunes décrocheurs. Remise à niveau, soutien psychosocial, formation métier et accompagnement vers l'emploi.</p></div></div>
+    <div class="service-card reveal" style="transition-delay:.5s"><div class="service-card-top" style="background:#0891B2"></div><div class="service-card-body"><span class="service-icon">💻</span><div class="service-title">Compétences numériques</div><p class="service-desc">Bureautique, internet, e-commerce, programmation. Préparation à l'économie digitale en pleine croissance en RDC et en Afrique centrale.</p></div></div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section class="impact" id="impact">
+  <span class="section-label">Notre impact</span>
+  <h2 class="section-title">Des résultats <em>concrets</em><br/>pour la jeunesse congolaise</h2>
+  <div class="impact-grid">
+    <div class="impact-card reveal"><div class="impact-num"><span class="count" data-target="15000">0</span>+</div><div class="impact-label">Jeunes accompagnés par an vers l'emploi ou la formation</div></div>
+    <div class="impact-card reveal" style="transition-delay:.1s"><div class="impact-num"><span class="count" data-target="68">0</span>%</div><div class="impact-label">Taux de placement en emploi dans les 90 jours</div></div>
+    <div class="impact-card reveal" style="transition-delay:.2s"><div class="impact-num"><span class="count" data-target="500">0</span>+</div><div class="impact-label">Entreprises partenaires à Kinshasa, Lubumbashi et Goma</div></div>
+    <div class="impact-card reveal" style="transition-delay:.3s"><div class="impact-num"><span class="count" data-target="26">0</span></div><div class="impact-label">Provinces couvertes dans toute la RDC</div></div>
+  </div>
+</section>
+
+<!-- COMMENT CA MARCHE -->
+<section class="how" id="comment">
+  <div style="text-align:center;margin-bottom:3.5rem" class="reveal">
+    <span class="section-label" style="color:var(--corail)">Comment ça marche</span>
+    <h2 class="section-title" style="color:var(--marine);margin-bottom:0">Simple, gratuit,<br/><em>efficace</em></h2>
+  </div>
+  <div class="how-grid">
+    <div class="how-step reveal"><div class="how-step-num">1</div><div class="how-step-title">Je m'inscris</div><p class="how-step-desc">Inscription gratuite en ligne ou dans l'un de nos 26 centres provinciaux. Profil créé en 5 minutes.</p></div>
+    <div class="how-step reveal" style="transition-delay:.1s"><div class="how-step-num">2</div><div class="how-step-title">Je suis évalué</div><p class="how-step-desc">Un conseiller évalue mes compétences et identifie le programme le plus adapté à mon profil.</p></div>
+    <div class="how-step reveal" style="transition-delay:.2s"><div class="how-step-num">3</div><div class="how-step-title">Je me forme</div><p class="how-step-desc">Formation certifiante adaptée à mon niveau et au marché de l'emploi local. Présentiel ou à distance.</p></div>
+    <div class="how-step reveal" style="transition-delay:.3s"><div class="how-step-num">4</div><div class="how-step-title">Je trouve un emploi</div><p class="how-step-desc">Job243 me met en relation avec ses employeurs partenaires. J'entretiens et je signe mon contrat.</p></div>
+  </div>
+</section>
+
+<!-- PROGRAMMES -->
+<section class="programmes">
+  <span class="section-label reveal">Programmes phares</span>
+  <h2 class="section-title reveal">Des initiatives concrètes<br/>pour chaque <em>profil</em></h2>
+  <div class="programmes-grid">
+    <div class="programme-card featured reveal">
+      <div class="prog-icon">⭐</div>
+      <div><div class="prog-title">Programme Jeunesse 243 — Pilote National</div><p class="prog-desc">Le programme phare en partenariat avec le Ministère de la Jeunesse. Formation intensive de 3 mois + placement garanti pour 5 000 jeunes par an à Kinshasa.</p><div class="prog-tags"><span class="prog-tag">18–35 ans</span><span class="prog-tag">Gratuit</span><span class="prog-tag">3 mois</span><span class="prog-tag">Placement garanti</span></div></div>
+    </div>
+    <div class="programme-card reveal" style="transition-delay:.1s"><div class="prog-icon">💡</div><div><div class="prog-title">TechJeunes 243</div><p class="prog-desc">Formation intensive aux métiers du numérique. 6 mois pour intégrer l'économie digitale congolaise.</p><div class="prog-tags"><span class="prog-tag">Numérique</span><span class="prog-tag">6 mois</span><span class="prog-tag">Certification</span></div></div></div>
+    <div class="programme-card reveal" style="transition-delay:.2s"><div class="prog-icon">🌱</div><div><div class="prog-title">AgroEntrepreneur 243</div><p class="prog-desc">Former des jeunes entrepreneurs ruraux. De la production à la commercialisation, avec microcrédit.</p><div class="prog-tags"><span class="prog-tag">Agriculture</span><span class="prog-tag">Rural</span><span class="prog-tag">Microcrédit</span></div></div></div>
+    <div class="programme-card reveal" style="transition-delay:.3s"><div class="prog-icon">🔨</div><div><div class="prog-title">BTP & Métiers Techniques</div><p class="prog-desc">Former maçons, électriciens, plombiers. Certification reconnue par les employeurs du BTP en RDC.</p><div class="prog-tags"><span class="prog-tag">Construction</span><span class="prog-tag">Qualification</span><span class="prog-tag">Emploi immédiat</span></div></div></div>
+  </div>
+</section>
+
+<!-- TEMOIGNAGES -->
+<section class="temoignages">
+  <div style="text-align:center;margin-bottom:3rem" class="reveal">
+    <span class="section-label" style="color:var(--corail)">Témoignages</span>
+    <h2 class="section-title" style="color:var(--marine);margin-bottom:0">Ils ont <em>changé</em> leur vie<br/>grâce à Job243</h2>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card reveal"><div class="testi-quote-mark">"</div><p class="testi-quote">Après deux ans de chômage, Job243 m'a formé en développement web. Aujourd'hui je travaille chez une startup à Gombe. Ma vie a complètement changé.</p><div class="testi-author"><div class="testi-avatar">JK</div><div><div class="testi-name">Jean-Baptiste Kabongo</div><div class="testi-role">Développeur Web · Kinshasa</div></div></div></div>
+    <div class="testi-card reveal" style="transition-delay:.1s"><div class="testi-quote-mark">"</div><p class="testi-quote">Le programme AgroEntrepreneur m'a donné les outils pour lancer mon exploitation maraîchère. J'emploie maintenant 4 personnes de mon village.</p><div class="testi-author"><div class="testi-avatar">MN</div><div><div class="testi-name">Marie-Claire Nsimba</div><div class="testi-role">Entrepreneure agricole · Kongo Central</div></div></div></div>
+    <div class="testi-card reveal" style="transition-delay:.2s"><div class="testi-quote-mark">"</div><p class="testi-quote">Grâce à la formation BTP, j'ai obtenu ma certification d'électricien. Une entreprise m'a recruté dès la fin du programme.</p><div class="testi-author"><div class="testi-avatar">PM</div><div><div class="testi-name">Patrick Mwamba</div><div class="testi-role">Technicien électricien · Lubumbashi</div></div></div></div>
+  </div>
+</section>
+
+<!-- PARTENAIRES -->
+<section class="partenaires" id="entreprises">
+  <span class="section-label">Entreprises partenaires</span>
+  <h2 class="section-title" style="margin-bottom:1rem">Recrutez les talents<br/>de <em>demain</em></h2>
+  <p class="partenaires-sub">Job243 vous connecte à une base de jeunes formés, motivés et prêts à l'emploi dans toute la RDC.</p>
+  <div class="partenaires-logos reveal">
+    <div class="partenaire-pill">Vodacom RDC</div>
+    <div class="partenaire-pill">Airtel Congo</div>
+    <div class="partenaire-pill">Rawbank</div>
+    <div class="partenaire-pill">SNEL</div>
+    <div class="partenaire-pill">TMB</div>
+    <div class="partenaire-pill">Equity Bank</div>
+    <div class="partenaire-pill">MTN RDC</div>
+    <div class="partenaire-pill">ONEM</div>
+    <div class="partenaire-pill">FPI</div>
+    <div class="partenaire-pill">Bracongo</div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <span class="section-label">Rejoindre Job243</span>
+  <h2>Votre avenir commence<br/><em>aujourd'hui</em></h2>
+  <p>Inscription gratuite. Accompagnement personnalisé. Résultats garantis.</p>
+  <div class="cta-btns">
+    <a href="#" class="btn-or">Je m'inscris gratuitement</a>
+    <a href="#" class="btn-corail">Je suis une entreprise →</a>
+  </div>
+  <p style="margin-top:1.5rem;font-size:.75rem;color:rgba(255,255,255,.2)">🇨🇩 Job243 — Pour la jeunesse congolaise · Kinshasa, RDC</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="footer-logo">Job<span>243</span></span>
+      <p>Plateforme nationale d'insertion professionnelle des jeunes en RDC, en partenariat avec le Ministère de la Jeunesse.</p>
+    </div>
+    <div class="footer-col"><h4>Programmes</h4><ul><li><a href="#">Jeunesse 243</a></li><li><a href="#">TechJeunes 243</a></li><li><a href="#">AgroEntrepreneur</a></li><li><a href="#">BTP & Technique</a></li><li><a href="#">Réinsertion</a></li></ul></div>
+    <div class="footer-col"><h4>Ressources</h4><ul><li><a href="#">Offres d'emploi</a></li><li><a href="#">Formations</a></li><li><a href="#">Blog</a></li><li><a href="#">Témoignages</a></li><li><a href="#">Rapport d'impact</a></li></ul></div>
+    <div class="footer-col"><h4>À propos</h4><ul><li><a href="#">Notre mission</a></li><li><a href="#">Partenaires</a></li><li><a href="#">Nous rejoindre</a></li><li><a href="#">Contact</a></li><li><a href="#">Mentions légales</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <span>Job243 © 2026 — Kinshasa, République Démocratique du Congo</span>
+    <span>🇨🇩 Pour et par les Congolais</span>
+  </div>
+</footer>
+
+<script>
+  window.addEventListener('scroll', () => {
+    document.querySelector('nav').style.boxShadow =
+      window.scrollY > 40 ? '0 4px 24px rgba(27,43,75,0.1)' : '0 1px 20px rgba(27,43,75,0.06)';
+  });
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => io.observe(el));
+  function countUp(el, target, duration = 1800) {
+    let start = 0;
+    const step = (ts) => {
+      if (!start) start = ts;
+      const p = Math.min((ts - start) / duration, 1);
+      el.textContent = Math.floor(p * target);
+      if (p < 1) requestAnimationFrame(step);
+      else el.textContent = target;
+    };
+    requestAnimationFrame(step);
+  }
+  const countEls = document.querySelectorAll('.count');
+  const countIO = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { countUp(e.target, parseInt(e.target.dataset.target)); countIO.unobserve(e.target); }
+    });
+  }, { threshold: 0.5 });
+  countEls.forEach(el => countIO.observe(el));
+</script>
+</body>
+</html>
